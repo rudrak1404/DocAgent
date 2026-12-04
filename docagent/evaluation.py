@@ -262,7 +262,7 @@ def report() -> None:
     out["graded"] = graded
     lines.insert(1, "Graded: " + ", ".join(f"{s} {n}/{len(common)}" for s, n in graded.items())
                  + ("" if all(n == len(common) for n in graded.values()) else
-                    "  **(incomplete: ungraded answers count as not correct)**") + "\n")
+                    "  (incomplete: ungraded answers count as not correct)") + "\n")
     for s, rows in systems.items():
         calls = [c for i in common for c in rows[i].get("llm_calls", []) if "output_tokens" in c]
         health = {"llm_calls": len(calls),
@@ -281,7 +281,7 @@ def report() -> None:
             st = _stats([rows[i] for i in ids], qs)
             out[f"{s}|{subset}"] = st
             f = lambda x: "-" if x is None else f"{x:.1%}"
-            lines.append(f"| {s} | {subset} | {st['n']} | **{st['accuracy']:.1%}** | {st['incorrect']} | {st['refusal']} | "
+            lines.append(f"| {s} | {subset} | {st['n']} | {st['accuracy']:.1%} | {st['incorrect']} | {st['refusal']} | "
                          f"{f(st['accuracy_when_answered'])} | {f(st['faithfulness'])} | {f(st['citation_hits_gold_page'])} | "
                          f"${st['cost_per_question']:.3f} | {st['seconds_per_question']:.0f} | {st['tool_calls_per_question']:.1f} |")
     if len(systems) == 2:

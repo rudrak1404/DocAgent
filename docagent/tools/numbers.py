@@ -15,7 +15,7 @@ import math
 import re
 
 NUM_RE = re.compile(
-    r"(?P<neg>\(|-|−)?\$?\s?(?P<num>\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)\s?(?P<close>\))?"
+    r"(?P<neg>\(|-|\u2212)?\$?\s?(?P<num>\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)\s?(?P<close>\))?"
     r"\s?(?P<pct>%|percent)?\s?(?P<scale>thousand|million|billion|trillion|mn|bn|[kmb](?![a-z]))?",
     re.I)
 SCALE = {"thousand": 1e3, "k": 1e3, "million": 1e6, "mn": 1e6, "m": 1e6,

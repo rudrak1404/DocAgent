@@ -138,13 +138,13 @@ def label(name: str) -> str:
 def write_report(out: dict) -> str:
     """results/retrieval_selection.md from the saved selection results."""
     dev, test, full, chosen = out["dev"], out["test"], out["all"], out["chosen"]
-    lines = [f"Chosen on dev (rule: {out['selection_rule']}): **{label(chosen)}**\n",
+    lines = [f"Chosen on dev (rule: {out['selection_rule']}): {label(chosen)}\n",
              "Configuration = embedder / mode / re-ranker / BM25 weight in the fusion.\n",
              "| configuration | filter | dev R@5 | test R@1 | test R@5 | test R@10 | test MRR@10 | all R@5 | all R@10 |",
              "|---|---|---|---|---|---|---|---|---|"]
     for n in dev:
         for f in dev[n]:
-            mark = " **(chosen)**" if n == chosen else ""
+            mark = " (chosen)" if n == chosen else ""
             lines.append(f"| {label(n)}{mark} | {f} | {dev[n][f]['recall@5']:.1%} | {test[n][f]['recall@1']:.1%} | "
                          f"{test[n][f]['recall@5']:.1%} | {test[n][f]['recall@10']:.1%} | {test[n][f]['mrr@10']:.3f} | "
                          f"{full[n][f]['recall@5']:.1%} | {full[n][f]['recall@10']:.1%} |")

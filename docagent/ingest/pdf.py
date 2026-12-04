@@ -9,7 +9,7 @@ break " | ". A cash-flow row then reads
     Purchases of property, plant and equipment (PP&E) | (1,577) | (1,373) | (1,420)
 
 which keeps label, values and (via the header row) the years together. This is
-~40x faster than PyMuPDF's table finder (≈40 ms vs ≈1.7 s per page) and works
+~40x faster than PyMuPDF's table finder (~40 ms vs ~1.7 s per page) and works
 for ruled and borderless tables alike.
 
 Page numbers are stored zero-indexed, matching FinanceBench's evidence pages.
@@ -25,7 +25,7 @@ from pathlib import Path
 
 import pymupdf
 
-ITEM_RE = re.compile(r"^\s*item\s+(\d{1,2}[a-c]?)\s*\.?\s*[-–—:|]?\s*(.{3,90})$", re.I)
+ITEM_RE = re.compile(r"^\s*item\s+(\d{1,2}[a-c]?)\s*\.?\s*[-\u2013\u2014:|]?\s*(.{3,90})$", re.I)
 STATEMENT_RE = re.compile(
     r"^\s*(consolidated\s+|condensed\s+consolidated\s+)?"
     r"(statements?\s+of\s+[a-z ,()'&]{3,80}|balance\s+sheets?)\s*$"
@@ -49,7 +49,7 @@ class ParsedDoc:
 
 
 def _tidy(line: str) -> str:
-    line = line.replace(" ", " ").replace(" ", " ").replace("—", "-").replace("–", "-")
+    line = line.replace("\u00a0", " ").replace("\u2009", " ").replace("\u2014", "-").replace("\u2013", "-")
     line = re.sub(r"\$\s*\|\s*", "$", line)          # "$ | 5,363" -> "$5,363"
     line = re.sub(r"\s*\|\s*%", "%", line)           # "24.1 | %"  -> "24.1%"
     line = re.sub(r"\(\s*\|\s*", "(", line)          # "( | 1,577" -> "(1,577"

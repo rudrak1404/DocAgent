@@ -1,4 +1,4 @@
-Chosen on dev (rule: max mean recall@5 over filters none+company on dev; MRR@10 tie-break): **bge-large / dense_rerank / rr-v2-m3 / w1.0**
+Chosen on dev (rule: max mean recall@5 over filters none+company on dev; MRR@10 tie-break): bge-large / dense_rerank / rr-v2-m3 / w1.0
 
 Configuration = embedder / mode / re-ranker / BM25 weight in the fusion.
 
@@ -31,9 +31,9 @@ Configuration = embedder / mode / re-ranker / BM25 weight in the fusion.
 | bge-large / dense / - / w1.0 | none | 45.3% | 21.3% | 46.7% | 61.3% | 0.324 | 46.0% | 61.3% |
 | bge-large / dense / - / w1.0 | company | 48.0% | 25.3% | 52.0% | 66.7% | 0.374 | 50.0% | 66.0% |
 | bge-large / dense / - / w1.0 | filing | 70.7% | 33.3% | 73.3% | 81.3% | 0.480 | 72.0% | 82.0% |
-| bge-large / dense_rerank / rr-v2-m3 / w1.0 **(chosen)** | none | 73.3% | 26.7% | 69.3% | 82.7% | 0.441 | 71.3% | 82.7% |
-| bge-large / dense_rerank / rr-v2-m3 / w1.0 **(chosen)** | company | 76.0% | 29.3% | 69.3% | 82.7% | 0.455 | 72.7% | 82.7% |
-| bge-large / dense_rerank / rr-v2-m3 / w1.0 **(chosen)** | filing | 74.7% | 33.3% | 73.3% | 78.7% | 0.479 | 74.0% | 82.7% |
+| bge-large / dense_rerank / rr-v2-m3 / w1.0 (chosen) | none | 73.3% | 26.7% | 69.3% | 82.7% | 0.441 | 71.3% | 82.7% |
+| bge-large / dense_rerank / rr-v2-m3 / w1.0 (chosen) | company | 76.0% | 29.3% | 69.3% | 82.7% | 0.455 | 72.7% | 82.7% |
+| bge-large / dense_rerank / rr-v2-m3 / w1.0 (chosen) | filing | 74.7% | 33.3% | 73.3% | 78.7% | 0.479 | 74.0% | 82.7% |
 | bge-large / hybrid_rerank / rr-v2-m3 / w0.5 | none | 73.3% | 26.7% | 69.3% | 82.7% | 0.441 | 71.3% | 82.7% |
 | bge-large / hybrid_rerank / rr-v2-m3 / w0.5 | company | 76.0% | 29.3% | 69.3% | 82.7% | 0.455 | 72.7% | 82.7% |
 | bge-large / hybrid_rerank / rr-v2-m3 / w0.5 | filing | 74.7% | 33.3% | 73.3% | 78.7% | 0.479 | 74.0% | 82.7% |
